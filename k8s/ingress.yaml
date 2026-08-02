@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: agent-assist-ingress
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    networking.gke.io/managed-certificates: "adt-agent-assist-cert"
+spec:
+  rules:
+  - host: agent-assist.adt.com
+    http:
+      paths:
+      - path: /ws/*
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: gke-ui-connector-service
+            port:
+              number: 8000
+      - path: /api/v1/*
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: cloud-run-proxy-service
+            port:
+              number: 8080
